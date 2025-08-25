@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Sha's Eatery</title>
+<!-- Google Fonts for better typography -->
+<link href="https://fonts.googleapis.com/css2?family=Roboto&display=swap" rel="stylesheet" />
+<style>
+  body {
+    font-family: 'Roboto', sans-serif;
+    margin: 0;
+    padding: 0;
+    background-image: url('img/3.jpg');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    color: #fff;
+  }
+  /* Navigation styles */
+  nav {
+    background-color: rgba(27, 94, 32, 0.8);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 20px;
+    flex-wrap: wrap;
+  }
+  nav .logo {
+    display: flex;
+    align-items: center;
+  }
+  nav .logo img {
+    width: 50px;
+    margin-right: 10px;
+  }
+  nav h1 {
+    margin: 0;
+    font-size: 1.5em;
+  }
+  nav ul {
+    list-style: none;
+    display: flex;
+    padding: 0;
+    margin: 0;
+  }
+  nav ul li {
+    margin-left: 20px;
+  }
+  nav ul li a {
+    color: #fff;
+    text-decoration: none;
+    font-weight: bold;
+  }
+  nav ul li a:hover {
+    text-decoration: underline;
+  }
+
+  /* Header styles */
+  .header {
+    background-image: url('img/2.jpg');
+    background-size: cover;
+    background-position: center;
+    text-align: center;
+    padding: 30px 20px;
+    color: #fff;
+  }
+  .header img {
+    width: 150px;
+    max-width: 100%;
+  }
+  .header h1 {
+    margin-top: 10px;
+    margin-bottom: 5px;
+    font-size: 2em;
+  }
+  .header h2 {
+    margin-top: 0;
+    font-size: 1.2em;
+    font-weight: normal;
+  }
+
+  /* Menu section styles */
+  .menu {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    padding: 20px;
+    background-color: transparent;
+  }
+  .card {
+    background-color: rgba(27, 94, 32, 0.8);
+    border-radius: 10px;
+    width: 300px;
+    margin: 10px;
+    overflow: hidden;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+    transition: transform 0.2s;
+  }
+  .card:hover {
+    transform: scale(1.02);
+  }
+  .card img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+  }
+  .card h2 {
+    margin: 10px;
+    font-size: 1.2em;
+  }
+  .card ul {
+    margin: 10px 20px;
+    padding: 0;
+    list-style: disc inside;
+  }
+  .price {
+    margin: 10px 20px;
+    font-weight: bold;
+  }
+  .closed {
+    color: red;
+    text-align: center;
+    font-size: 1.5em;
+    margin: 20px 0;
+  }
+
+  /* Gallery section styles */
+  .gallery {
+    padding: 20px;
+    background-color: transparent;
+    cursor: pointer;
+    transition: box-shadow 0.3s ease;
+  }
+  a:hover .gallery {
+    box-shadow: 0 0 300px rgba(255,255,255,0.8);
+  }
+  .gallery h2 {
+    text-align: center;
+    margin-bottom: 20px;
+  }
+  .gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 10px;
+  }
+  /* Add hover movement effect to gallery images */
+  @keyframes float {
+    0% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+    100% { transform: translateY(0); }
+  }
+  .gallery-grid img {
+    width: 100%;
+    border-radius: 10px;
+    object-fit: cover;
+    height: 150px;
+    transition: transform 0.3s, box-shadow 0.3s;
+  }
+  /* Hover effect for images with floating animation */
+  .gallery-grid img:hover {
+    transform: scale(1.05);
+    box-shadow: 0 4px 15px rgba(255,255,255,0.8);
+    animation: float 1s ease-in-out;
+  }
+
+  /* Contact & Reservation styles */
+  .contact-section {
+    padding: 20px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    color: #fff;
+    background-color: rgba(46, 125, 50, 0.8);
+  }
+  .contact-info, .reservation-form {
+    flex: 1 1 300px;
+    margin: 10px;
+  }
+  .contact-info p {
+    margin: 8px 0;
+  }
+  form {
+    display: flex;
+    flex-direction: column;
+  }
+  form input, form textarea, form button {
+    padding: 10px;
+    margin: 8px 0;
+    border: none;
+    border-radius: 5px;
+  }
+  form input[type="submit"] {
+    background-color: #1b5e20;
+    color: #fff;
+    cursor: pointer;
+    font-size: 1em;
+  }
+  form input[type="submit"]:hover {
+    background-color: #155d27;
+  }
+
+  /* Footer styles */
+  footer {
+    background-color: rgba(27, 94, 32, 0.8);
+    text-align: center;
+    padding: 15px 20px;
+    font-size: 0.9em;
+  }
+
+  /* Responsive styles */
+  @media(max-width: 768px){
+    nav {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+    nav ul {
+      flex-direction: column;
+      width: 100%;
+    }
+    nav ul li {
+      margin: 10px 0;
+    }
+    .menu {
+      flex-direction: column;
+      align-items: center;
+    }
+    .card {
+      width: 90%;
+    }
+    .contact-section {
+      flex-direction: column;
+    }
+  }
+</style>
+</head>
+<body>
+
+<!-- Navigation -->
+<nav>
+  
+  <div class="logo" style="display:inline-block;">
+  <img src="img/1.jpg" alt="Sha's Logo" 
+       style="transition: transform 0.9s ease;"
+       onmouseover="this.style.transform='translateX(10px)'" 
+       onmouseout="this.style.transform='translateX(0)'"/>
+
+</div>
+  <ul>
+    <li><a href="#menu">Menu</a></li>
+    <li><a href="#gallery">Gallery</a></li>
+    <li><a href="#contact">Contact</a></li>
+    <li><a href="#reservation">Reservation</a></li>
+  </ul>
+</nav>
+
+<!-- Header with background image -->
+<section class="header" id="menu" style="transition: transform 0.3s ease;" onmouseover="this.style.transform='scale(1.1)'" onmouseout="this.style.transform='scale(1)'">
+  <img src="img/1.jpg" alt="Sha's Eatery Logo" />
+  <h1>Sha's Eatery</h1>
+  <h2>MENU</h2>
+</section>
+
+<!-- Menu Items -->
+<section class="menu">
+  <!-- Example Menu Card -->
+  <div class="card">
+    <img src="img/5.jpg" alt="Fried Fish" />
+    <h2>Monday</h2>
+    <ul>
+      <li>Fried Fish</li>
+      <li>Savoury Rice</li>
+      <li>Various Salads</li>
+    </ul>
+    <div class="price">Price: R70</div>
+  </div>
+
+  <div class="card">
+    <img src="img/6.jpg" alt="Roasted Chicken" />
+    <h2>Monday</h2>
+    <ul>
+      <li>Roasted Chicken</li>
+      <li>Savoury Rice</li>
+      <li>Various Salads</li>
+    </ul>
+
+    <div class="price">Price: R60</div>
+  </div>
+
+  <div class="card">
+    <img src="img/7.jpg" alt="Wendesday" />
+    <h2>Tuesday</h2>
+    <ul>
+      <li>Beef Curry</li>
+      <li>Rice / Id'gwaqane</li>
+      <li>Various Salads</li>
+    </ul>
+
+    <div class="price">Price: R50</div>
+  </div>
+
+  <div class="card">
+    <img src="img/8.jpg" alt="Chicken Curry" />
+    <h2>Thursday</h2>
+    <ul>
+      <li>Usu</li>
+      <li>Steamed Bread</li>
+      <li>Cabbage</li>
+    </ul>
+    <div class="price">Price: R60</div>
+
+  </div>
+  <div class="card">
+    <img src="img/9.jpg" alt="Beef Curry" />
+    <h2>Friday</h2>
+    <ul>
+      <li>Beef Curry</li>
+      <li>Rice / Is'gwagane</li>
+      <li>Various Salads</li>
+    </ul>
+    <div class="price">Price: R60</div>
+  </div>
+  <div class="card">
+    <img src="img/110.jpg" alt="Chicken Curry" />
+    <h2>Friday</h2>
+    <p>Open For Customer Requests</p>
+    <div class="closed">CLOSED SATURDAY</div>
+  </div>
+  <div class="card">
+
+   
+    <h2>Sunday (Isithebe) R150</h2>
+    <ul>
+      <li>Inhloko</li>
+      <li>Amanqina</li>
+      <li>Uslu/Ulimi/Pork Trotters</li>
+      <li>Is'gwagane</li>
+      <li>Steamed Bread</li>
+      <li>Various Salads</li>
+    </ul>
+  </div>
+  
+</section>
+
+<!-- Wrap the gallery in a link for hover highlight -->
+<a href="gallery.html" style="text-decoration: none; color: inherit;">
+  <section class="gallery" id="gallery" style="cursor: pointer;">
+    <h2>Gallery</h2>
+    <div class="gallery-grid">
+      <a href="page1.html" style="text-decoration: none; color: inherit;">
+        <img src="img/211.png" alt="Dish 1" />
+      </a>
+      <a href="page2.html" style="text-decoration: none; color: inherit;">
+        <img src="img/212.png" alt="Dish 2" />
+      </a>
+      <a href="page3.html" style="text-decoration: none; color: inherit;">
+        <img src="img/213.png" alt="Dish 3" />
+      </a>
+      <a href="page4.html" style="text-decoration: none; color: inherit;">
+        <img src="img/214.png" alt="Dish 4" />
+      </a>
+      <a href="page5.html" style="text-decoration: none; color: inherit;">
+        <img src="img/216.png" alt="Dish 5" />
+      </a>
+      <a href="page6.html" style="text-decoration: none; color: inherit;">
+        <img src="img/217.png" alt="Dish 6" />
+      </a>
+    </div>
+  </section>
+</a>
+
+<!-- Contact & Reservation -->
+<section class="contact-section" id="contact">
+  <!-- Contact Info -->
+  <div class="contact-info">
+    <h2>Contact Info</h2>
+    <p>071 840 7435 (Stha)</p>
+    <p>sthaetary@gmail.com</p>
+    <p>Facebook: Sha's Eatery</p>
+    <p>Location: Illovu C, House 4290 (1st House Ka Right, Mungena Engathi Uye Hall)</p>
+  </div>
+  <!-- Reservation / Feedback Form -->
+  <div class="reservation-form" id="reservation">
+    <h2>Make a Reservation</h2>
+    <form id="reservationForm" action="https://formspree.io/f/mgvlwqzz" method="POST">
+      <input type="text" name="name" placeholder="Your Name" required />
+      <input type="tel" name="phone" placeholder="Phone Number" required />
+      <input type="email" name="email" placeholder="Email" required />
+      <textarea name="message" rows="4" placeholder="Your Order / Message" required></textarea>
+      <button type="submit">Send</button>
+    </form>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer>
+  &copy; 2023 Sha's Eatery. All rights reserved.
+</footer>
+
+<!-- JavaScript to handle reservation form with apology message -->
+<script>
+  document.getElementById('reservationForm').addEventListener('submit', function(e){
+    e.preventDefault(); // prevent actual form submission
+    alert("We sincerely apologize for the inconvenience. Reservation requests are currently unavailable. Please call or WhatsApp us at: +27 71 840 7435");
+    // Optionally, reset the form if needed
+    this.reset();
+  });
+</script>
+</body>
+</html>

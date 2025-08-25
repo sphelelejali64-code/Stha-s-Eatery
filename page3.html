@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Sha's Eatery - Gallery</title>
+<!-- Google Fonts for consistent typography -->
+<link href="https://fonts.googleapis.com/css2?family=Roboto&display=swap" rel="stylesheet" />
+<style>
+  body {
+    font-family: 'Roboto', sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: #222; /* dark background for contrast */
+    color: #fff;
+  }
+  header {
+    background-color: rgba(27, 94, 32, 0.8);
+    padding: 20px;
+    text-align: center;
+  }
+  header h1 {
+    margin: 0;
+    font-size: 2em;
+  }
+  /* Gallery grid layout */
+  .gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 15px;
+    padding: 20px;
+  }
+  .gallery-grid img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    border-radius: 10px;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  /* Optional: add hover effect to images for interactivity */
+  .gallery-grid img:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 15px rgba(255,255,255,0.8);
+  }
+  /* Style for back button/link */
+  .back-link {
+    display: inline-block;
+    margin: 20px auto;
+    padding: 10px 20px;
+    background-color: #1b5e20;
+    color: #fff;
+    text-decoration: none;
+    border-radius: 5px;
+    text-align: center;
+  }
+  .back-link:hover {
+    background-color: #155d27;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Gallery - More Pictures</h1>
+</header>
+
+<div class="gallery-grid">
+  <!-- Replace these image sources with your own images -->
+  <img src="img/28.jpg" alt="Dish 7" />
+  <img src="img/29.jpg" alt="Dish 8" />
+  <img src="img/30.jpg" alt="Dish 9" />
+  <img src="img/31.jpg" alt="Dish 10" />
+  <img src="img/32.jpg" alt="Dish 11" />
+  <img src="img/33.jpg" alt="Dish 12" />
+  <!-- Add more images as needed -->
+</div>
+
+<!-- Back to home link -->
+<a href="Stha.html" class="back-link">Back to Home</a>
+
+</body>
+</html>
